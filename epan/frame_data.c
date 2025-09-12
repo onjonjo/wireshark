@@ -241,6 +241,7 @@ frame_data_compare(const struct epan_session *epan, const frame_data *fdata1, co
     case TS_UTC_WITH_YMD:
     case TS_UTC_WITH_YDOY:
     case TS_EPOCH:
+    case TS_RELATIVE_CAP:
       return COMPARE_TS(abs_ts);
 
     case TS_RELATIVE:
@@ -373,6 +374,8 @@ frame_data_init(frame_data *fdata, uint32_t num, const wtap_rec *rec,
   ws_assert(rec->tsprec <= 0xF);
   fdata->tsprec = (unsigned int)rec->tsprec;
   fdata->abs_ts = rec->ts;
+  fdata->rel_cap_ts = rec->ts_rel_cap;
+  fdata->rel_cap_valid = rec->ts_rel_cap_valid;
   fdata->has_modified_block = 0;
   fdata->need_colorize = 0;
   fdata->color_filter = NULL;

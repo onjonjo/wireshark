@@ -96,6 +96,8 @@ typedef struct _frame_data {
   unsigned int tsprec           : 4; /**< Time stamp precision -2^tsprec gives up to femtoseconds */
   nstime_t     abs_ts;       /**< Absolute timestamp */
   nstime_t     shift_offset; /**< How much the abs_tm of the frame is shifted */
+  nstime_t     rel_cap_ts;   /**< Timestamp from start of capturing */
+  gboolean     rel_cap_valid; /**< Timestamp from start of capturing valid? */
   uint32_t     frame_ref_num; /**< Previous reference frame (0 if this is one) */
   uint32_t     prev_dis_num; /**< Previous displayed frame (0 if first one) */
   GSList*      aggregation_keys; /**< Holds the aggregation_key values used for rendering the aggregation view. */
