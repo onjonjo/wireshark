@@ -17,6 +17,7 @@
 #ifndef __W_BLF_H__
 #define __W_BLF_H__
 
+#include <wsutil/value_string.h>
 #include "wtap.h"
 
 wtap_open_return_val blf_open(wtap *wth, int *err, char **err_info);
@@ -938,6 +939,24 @@ typedef struct blf_ethernet_phystate {
 #define BLF_OBJTYPE_CAN_XL_CHANNEL_FRAME        139
 #define BLF_OBJTYPE_CAN_XL_CHANNEL_ERRORFRAME   140
 
+static const value_string application_names[] = {
+    { 0,    "Unknown" },
+    { 1,    "Vector CANalyzer" },
+    { 2,    "Vector CANoe" },
+    { 3,    "Vector CANstress" },
+    { 4,    "Vector CANlog" },
+    { 5,    "Vector CANape" },
+    { 6,    "Vector CANcaseXL log" },
+    { 7,    "Vector Logger Configurator" },
+    { 200,  "Porsche Logger" },
+    { 201,  "CAETEC Logger" },
+    { 202,  "Vector Network Simulator" },
+    { 203,  "IPETRONIK logger" },
+    { 204,  "RT PK" },
+    { 205,  "PikeTec" },
+    { 206,  "Sparks" },
+    { 0, NULL }
+};
 
 #endif
 
