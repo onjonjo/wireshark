@@ -50,9 +50,11 @@ tally_frame_data(frame_data *cur_frame, summary_tally *sum_tally)
         sum_tally->packet_count_ts++;
         if (cur_time < sum_tally->start_time) {
             sum_tally->start_time = cur_time;
+            sum_tally->start_time_valid = true;
         }
         if (cur_time > sum_tally->stop_time){
             sum_tally->stop_time = cur_time;
+            sum_tally->stop_time_valid = true;
         }
         if (cur_frame->passed_dfilter){
             sum_tally->filtered_count_ts++;
@@ -123,17 +125,19 @@ summary_fill_in(capture_file *cf, summary_tally *st)
     size_t hash_bytes;
 
     st->packet_count_ts = 0;
-    st->start_time = 0;
+    st->start_time = G_MAXDOUBLE;
+    st->start_time_valid = false;
     st->stop_time = 0;
+    st->stop_time_valid = false;
     st->bytes = 0;
     st->filtered_count = 0;
     st->filtered_count_ts = 0;
-    st->filtered_start = 0;
+    st->filtered_start = G_MAXDOUBLE;
     st->filtered_stop = 0;
     st->filtered_bytes = 0;
     st->marked_count = 0;
     st->marked_count_ts = 0;
-    st->marked_start = 0;
+    st->marked_start = G_MAXDOUBLE;
     st->marked_stop = 0;
     st->marked_bytes = 0;
     st->ignored_count = 0;
@@ -141,8 +145,15 @@ summary_fill_in(capture_file *cf, summary_tally *st)
     /* initialize the tally */
     if (cf->count != 0) {
         first_frame = frame_data_sequence_find(cf->provider.frames, 1);
-        st->start_time = nstime_to_sec(&first_frame->abs_ts);
-        st->stop_time = nstime_to_sec(&first_frame->abs_ts);
+        if (first_frame->has_ts) {
+            st->start_time = nstime_to_sec(&first_frame->abs_ts);
+            st->start_time_valid = true;
+            st->stop_time = nstime_to_sec(&first_frame->abs_ts);
+            st->stop_time_valid = true;
+        } else {
+            st->start_time = G_MAXDOUBLE;
+            st->stop_time = G_MINDOUBLE;
+        }
 
         for (framenum = 1; framenum <= cf->count; framenum++) {
             cur_frame = frame_data_sequence_find(cf->provider.frames, framenum);
