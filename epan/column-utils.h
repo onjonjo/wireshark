@@ -107,7 +107,8 @@ enum {
   COL_UTC_YDOY_TIME,  /**< 44) UTC date, as YYYY/DOY, and time */
   COL_UTC_TIME,       /**< 45) UTC time */
   COL_CLS_TIME,       /**< 46) Command line-specified time (default relative) */
-  NUM_COL_FMTS        /**< 47) Should always be last */
+  COL_REL_CAP_TIME,   /**< 47) Relative time to capture start */
+  NUM_COL_FMTS        /**< 48) Should always be last */
 };
 
 /** Are the columns writable?

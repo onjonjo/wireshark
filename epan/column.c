@@ -82,6 +82,7 @@ col_format_to_string(const int fmt) {
     "%YDOYut",                                  /* 44) COL_UTC_YDOY_TIME */
     "%Aut",                                     /* 45) COL_UTC_TIME */
     "%t",                                       /* 46) COL_CLS_TIME */
+    "%Rct",                                     /* 47) COL_REL_CAP_TIME */
   };
 
  /* Note the formats in migrated_columns[] below have been used in deprecated
@@ -152,6 +153,7 @@ col_format_desc(const int fmt_num) {
     { COL_UTC_YMD_TIME, "UTC date, as YYYY-MM-DD, and time" },
     { COL_UTC_YDOY_TIME, "UTC date, as YYYY/DOY, and time" },
     { COL_UTC_TIME, "UTC time" },
+    { COL_REL_CAP_TIME, "Relative to capture start time" },
 
     { 0, NULL }
   };
@@ -729,7 +731,8 @@ get_timestamp_column_longest_string(const int type, const int precision)
         else
             ws_assert_not_reached();
         break;
-    case(TS_RELATIVE):  /* fallthrough */
+    case(TS_RELATIVE_CAP):  /* fallthrough */
+    case(TS_RELATIVE):
     case(TS_DELTA):
     case(TS_DELTA_DIS):
         if(precision == TS_PREC_AUTO) {
@@ -802,6 +805,8 @@ get_column_longest_string(const int format)
       return get_timestamp_column_longest_string(TS_UTC, timestamp_get_precision());
     case COL_REL_TIME:
       return get_timestamp_column_longest_string(TS_RELATIVE, timestamp_get_precision());
+    case COL_REL_CAP_TIME:
+      return get_timestamp_column_longest_string(TS_RELATIVE_CAP, timestamp_get_precision());
     case COL_DELTA_TIME:
       return get_timestamp_column_longest_string(TS_DELTA, timestamp_get_precision());
     case COL_DELTA_TIME_DIS:
