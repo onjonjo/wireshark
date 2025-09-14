@@ -3903,6 +3903,15 @@ blf_open(wtap *wth, int *err, char **err_info) {
     wth->subtype_close = blf_close;
     wth->file_type_subtype = blf_file_type_subtype;
 
+    wtap_block_t block = wtap_block_create(WTAP_BLOCK_SECTION);
+    wtapng_section_mandatory_t *shb_mand = (wtapng_section_mandatory_t *)wtap_block_get_mandatory_data(block);
+    shb_mand->section_length = UINT64_MAX;
+
+    wtap_block_add_string_option_format(block, OPT_SHB_USERAPPL, "%s %d.%d.%d", try_val_to_str(header.application, application_names),
+                                        header.application_major, header.application_minor, header.application_build);
+    wtap_block_copy(g_array_index(wth->shb_hdrs, wtap_block_t, 0), block);
+    wtap_block_unref(block);
+
     return WTAP_OPEN_MINE;
 }
 

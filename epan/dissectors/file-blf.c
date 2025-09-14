@@ -327,26 +327,6 @@ static const value_string blf_object_names[] = {
     { 0, NULL }
 };
 
-static const value_string application_names[] = {
-    { 0,    "Unknown" },
-    { 1,    "Vector CANalyzer" },
-    { 2,    "Vector CANoe" },
-    { 3,    "Vector CANstress" },
-    { 4,    "Vector CANlog" },
-    { 5,    "Vector CANape" },
-    { 6,    "Vector CANcaseXL log" },
-    { 7,    "Vector Logger Configurator" },
-    { 200,  "Porsche Logger" },
-    { 201,  "CAETEC Logger" },
-    { 202,  "Vector Network Simulator" },
-    { 203,  "IPETRONIK logger" },
-    { 204,  "RT PK" },
-    { 205,  "PikeTec" },
-    { 206,  "Sparks" },
-    { 0, NULL }
-};
-
-
 #define BLF_COMPRESSION_NONE    0
 #define BLF_COMPRESSION_ZLIB    2
 
