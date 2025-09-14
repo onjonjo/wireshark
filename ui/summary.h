@@ -36,7 +36,9 @@ typedef struct iface_summary_info_tag {
 typedef struct _summary_tally {
     uint64_t              bytes;              /**< total bytes */
     double                start_time;         /**< seconds, with msec resolution */
+    bool                  start_time_valid;
     double                stop_time;          /**< seconds, with msec resolution */
+    bool                  stop_time_valid;
     double                elapsed_time;       /**< seconds, with msec resolution,
                                                 includes time before first packet
                                                 and after last packet */
